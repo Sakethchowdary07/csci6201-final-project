@@ -245,6 +245,42 @@ def main():
 
     print("\n=== MODEL COMPARISON ===")
     print(results_df.round(4).to_string(index=False))
+    
+    # Model comparison visualizations
+    # 1. MAE comparison
+    plt.figure(figsize=(9, 6))
+    plt.bar(results_df["Model"], results_df["MAE (target units)"])
+    plt.title("Model Comparison - Mean Absolute Error")
+    plt.xlabel("Machine Learning Model")
+    plt.ylabel("MAE (target units)")
+    plt.xticks(rotation=15)
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "model_mae_comparison.png", dpi=300)
+    plt.close()
+
+    # 2. MSE comparison
+    plt.figure(figsize=(9, 6))
+    plt.bar(results_df["Model"], results_df["MSE (target units squared)"])
+    plt.title("Model Comparison - Mean Squared Error")
+    plt.xlabel("Machine Learning Model")
+    plt.ylabel("MSE (target units squared)")
+    plt.xticks(rotation=15)
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "model_mse_comparison.png", dpi=300)
+    plt.close()
+
+    # 3. R-squared comparison
+    plt.figure(figsize=(9, 6))
+    plt.bar(results_df["Model"], results_df["R2"])
+    plt.title("Model Comparison - R-squared")
+    plt.xlabel("Machine Learning Model")
+    plt.ylabel("R-squared")
+    plt.ylim(0, 1)
+    plt.xticks(rotation=15)
+    plt.tight_layout()
+    plt.savefig(OUTPUT_DIR / "model_r2_comparison.png", dpi=300)
+    plt.close()
+
     print(f"\nSaved charts and output files in: {OUTPUT_DIR.resolve()}")
     print(
         "\nReminder: the target is measured in units of $100,000 and the data "
