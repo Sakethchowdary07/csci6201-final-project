@@ -218,9 +218,11 @@ def main():
     }
 
     results = []
+    model_predictions = {}
     for model_name, model in models.items():
         model.fit(X_train, y_train)
         predictions = model.predict(X_test)
+        model_predictions[model_name] = predictions
 
         mae = mean_absolute_error(y_test, predictions)
         mse = mean_squared_error(y_test, predictions)
@@ -245,6 +247,57 @@ def main():
 
     print("\n=== MODEL COMPARISON ===")
     print(results_df.round(4).to_string(index=False))
+    # Actual vs. Predicted visualization for all models
+    fig, axes = plt.subplots(2, 2, figsize=(14, 11))
+    axes = axes.flatten()
+
+    for ax, (model_name, predictions) in zip(axes, model_predictions.items()):
+        ax.scatter(y_test, predictions, alpha=0.3, s=10)
+
+        # Reference line for perfect predictions
+        min_value = min(y_test.min(), predictions.min())
+        max_value = max(y_test.max(), predictions.max())
+
+        ax.plot(
+            [min_value, max_value],
+            [min_value, max_value],
+            linestyle="--",
+            linewidth=2,
+        )
+
+        ax.set_title(f"{model_name}: Actual vs. Predicted")
+        ax.set_xlabel("Actual House Value ($100,000 units)")
+        ax.set_ylabel("Predicted House Value ($100,000 units)")
+        ax.grid(alpha=0.2)
+
+    plt.tight_layout()
+    plt.savefig(
+        OUTPUT_DIR / "actual_vs_predicted.png",
+        dpi=300,
+    )
+    plt.close()
+    # Residual analysis for all models
+    fig, axes = plt.subplots(2, 2, figsize=(14, 11))
+    axes = axes.flatten()
+
+    for ax, (model_name, predictions) in zip(axes, model_predictions.items()):
+        residuals = y_test - predictions
+
+        ax.scatter(predictions, residuals, alpha=0.3, s=10)
+        ax.axhline(y=0, linestyle="--", linewidth=2)
+
+        ax.set_title(f"{model_name}: Residual Analysis")
+        ax.set_xlabel("Predicted House Value ($100,000 units)")
+        ax.set_ylabel("Residual ($100,000 units)")
+        ax.grid(alpha=0.2)
+
+    plt.tight_layout()
+    plt.savefig(
+        OUTPUT_DIR / "residual_analysis.png",
+        dpi=300,
+    )
+    plt.close()
+
     
     # Model comparison visualizations
     # 1. MAE comparison
