@@ -109,7 +109,7 @@ def main():
     plt.savefig(OUTPUT_DIR / "geographic_house_values.png", dpi=300)
     plt.close()
 
-        # 6. Regional income and housing affordability analysis
+    # 6. Regional income and housing affordability analysis
     df["Region"] = pd.cut(
         df["Latitude"],
         bins=[-float("inf"), 35, 37.5, float("inf")],
@@ -221,6 +221,26 @@ def main():
     model_predictions = {}
     for model_name, model in models.items():
         model.fit(X_train, y_train)
+        if model_name == "Random Forest":
+            feature_importance = pd.DataFrame(
+                {
+                    "Feature": X.columns,
+                    "Importance": model.feature_importances_,
+                }
+            )
+
+            feature_importance = feature_importance.sort_values(
+                by="Importance",
+                ascending=False,
+            )
+
+            feature_importance.to_csv(
+                OUTPUT_DIR / "feature_importance.csv",
+                index=False,
+            )
+
+            print("\n=== RANDOM FOREST FEATURE IMPORTANCE ===")
+            print(feature_importance.round(4).to_string(index=False))
         predictions = model.predict(X_test)
         model_predictions[model_name] = predictions
 
