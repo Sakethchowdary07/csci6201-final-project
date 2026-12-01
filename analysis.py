@@ -47,6 +47,40 @@ def main():
     print("\n=== DESCRIPTIVE STATISTICS ===")
     print(df.describe().round(3))
 
+    # 2A. Investigate the upper cap in the target variable
+    cap_value = 5.0
+    capped_records = df[df["MedHouseVal"] == cap_value]
+    capped_count = len(capped_records)
+    capped_percentage = (capped_count / len(df)) * 100
+
+    print("\n=== TARGET CAP INVESTIGATION ===")
+    print(f"Maximum target value: {cap_value:.1f} ($500,000)")
+    print(f"Number of capped records: {capped_count}")
+    print(f"Percentage of capped records: {capped_percentage:.2f}%")
+    print(
+        f"Number of uncapped records: {len(df) - capped_count}"
+    )
+    cap_summary = pd.DataFrame(
+        {
+            "Metric": [
+                "Total records",
+                "Capped records",
+                "Uncapped records",
+                "Capped percentage",
+            ],
+            "Value": [
+                len(df),
+                capped_count,
+                len(df) - capped_count,
+                capped_percentage,
+            ],
+        }
+    )
+    cap_summary.to_csv(
+        OUTPUT_DIR / "target_cap_summary.csv",
+        index=False,
+    )
+
     print("\n=== MINIMUM VALUES ===")
     print(df.min().round(3))
 
@@ -85,6 +119,34 @@ def main():
     plt.ylabel("Number of districts")
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "house_value_distribution.png", dpi=200)
+    plt.close()
+
+    # 5. Visualization: target cap investigation
+    plt.figure(figsize=(8, 5))
+
+    plt.hist(
+        df["MedHouseVal"],
+        bins=35,
+        edgecolor="black",
+    )
+
+    plt.axvline(
+        x=cap_value,
+        linestyle="--",
+        linewidth=2,
+        label="Upper cap: $500,000",
+    )
+
+    plt.title("California Housing Target Distribution and Upper Cap")
+    plt.xlabel("Median house value (units of $100,000)")
+    plt.ylabel("Number of districts")
+    plt.legend()
+    plt.tight_layout()
+
+    plt.savefig(
+        OUTPUT_DIR / "target_cap_distribution.png",
+        dpi=300,
+    )
     plt.close()
 
     # 5. Visualization 3: geographic distribution of house values
