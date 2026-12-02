@@ -269,7 +269,7 @@ def main():
             n_estimators=100,
             max_depth=15,
             random_state=42,
-            n_jobs=-1,
+            n_jobs=1,
         ),
         "Gradient Boosting": GradientBoostingRegressor(
             n_estimators=100,
