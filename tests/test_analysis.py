@@ -20,6 +20,8 @@ def test_all_expected_output_files_exist():
         "model_results.csv",
         "regional_affordability.csv",
         "regional_affordability.png",
+        "regional_mortgage_affordability.csv",
+        "regional_monthly_emi.png",
         "residual_analysis.png",
         "target_cap_distribution.png",
         "target_cap_summary.csv",
@@ -69,6 +71,64 @@ def test_target_cap_summary_is_valid():
     assert values["Capped records"] == 27
     assert values["Uncapped records"] == 20613
     assert abs(values["Capped percentage"] - 0.130814) < 0.001
+
+def test_regional_mortgage_affordability_is_valid():
+    mortgage = pd.read_csv(
+        OUTPUT_DIR / "regional_mortgage_affordability.csv"
+    )
+
+    expected_regions = {
+        "Southern California",
+        "Central California",
+        "Northern California",
+    }
+
+    assert set(mortgage["Region"]) == expected_regions
+
+    numeric_columns = [
+        "MedianHouseValue_USD",
+        "DownPayment_USD",
+        "LoanAmount_USD",
+        "MonthlyIncome_USD",
+        "MonthlyEMI_USD",
+        "EMIToIncome_Percent",
+    ]
+
+    assert mortgage[numeric_columns].notna().all().all()
+    assert (mortgage["DownPayment_USD"] > 0).all()
+    assert (mortgage["LoanAmount_USD"] > 0).all()
+    assert (mortgage["MonthlyEMI_USD"] > 0).all()
+    assert (mortgage["EMIToIncome_Percent"] > 0).all()
+
+    # Verify the 20% down-payment assumption.
+    expected_down_payment = (
+        mortgage["MedianHouseValue_USD"] * 0.20
+    )
+
+    assert (
+        mortgage["DownPayment_USD"] - expected_down_payment
+    ).abs().max() < 0.01
+
+    # Verify the loan amount equals the remaining 80%.
+    expected_loan = (
+        mortgage["MedianHouseValue_USD"] * 0.80
+    )
+
+    assert (
+        mortgage["LoanAmount_USD"] - expected_loan
+    ).abs().max() < 0.01
+
+    # Verify EMI-to-income percentages.
+    expected_ratio = (
+        mortgage["MonthlyEMI_USD"]
+        / mortgage["MonthlyIncome_USD"]
+        * 100
+    )
+
+    assert (
+        mortgage["EMIToIncome_Percent"] - expected_ratio
+    ).abs().max() < 0.01
+
 
 def test_dataset_has_no_missing_values():
     missing = pd.read_csv(OUTPUT_DIR / "missing_values.csv")

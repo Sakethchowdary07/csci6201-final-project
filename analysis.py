@@ -241,6 +241,97 @@ def main():
     )
     plt.close()
 
+    # 7. Regional mortgage / EMI affordability analysis
+
+    # Mortgage assumptions (illustrative).
+    down_payment_rate = 0.20
+    annual_interest_rate = 0.065
+    loan_term_years = 30
+
+    monthly_interest_rate = annual_interest_rate / 12
+    number_of_payments = loan_term_years * 12
+
+    # Calculate down payment and loan amount.
+    regional_stats["DownPayment_USD"] = (
+        regional_stats["MedianHouseValue_USD"] * down_payment_rate
+    )
+
+    regional_stats["LoanAmount_USD"] = (
+        regional_stats["MedianHouseValue_USD"]
+        - regional_stats["DownPayment_USD"]
+    )
+
+    # Calculate fixed monthly mortgage payment (EMI).
+    regional_stats["MonthlyEMI_USD"] = (
+        regional_stats["LoanAmount_USD"]
+        * monthly_interest_rate
+        * (1 + monthly_interest_rate) ** number_of_payments
+        / (
+            (1 + monthly_interest_rate) ** number_of_payments - 1
+        )
+    )
+
+    # Estimate monthly income from annual median income.
+    regional_stats["MonthlyIncome_USD"] = (
+        regional_stats["MedianIncome_USD"] / 12
+    )
+
+    # Calculate EMI as a percentage of monthly income.
+    regional_stats["EMIToIncome_Percent"] = (
+        regional_stats["MonthlyEMI_USD"]
+        / regional_stats["MonthlyIncome_USD"]
+        * 100
+    )
+
+    # Save regional mortgage affordability results.
+    regional_stats[
+        [
+            "Region",
+            "MedianHouseValue_USD",
+            "DownPayment_USD",
+            "LoanAmount_USD",
+            "MonthlyIncome_USD",
+            "MonthlyEMI_USD",
+            "EMIToIncome_Percent",
+        ]
+    ].to_csv(
+        OUTPUT_DIR / "regional_mortgage_affordability.csv",
+        index=False,
+    )
+
+    print("\n=== REGIONAL MORTGAGE AFFORDABILITY ===")
+    print(
+        regional_stats[
+            [
+                "Region",
+                "DownPayment_USD",
+                "MonthlyEMI_USD",
+                "MonthlyIncome_USD",
+                "EMIToIncome_Percent",
+            ]
+        ].round(2).to_string(index=False)
+    )
+
+    # Visualize monthly mortgage payments by region.
+    plt.figure(figsize=(9, 6))
+
+    plt.bar(
+        regional_stats["Region"].astype(str),
+        regional_stats["MonthlyEMI_USD"],
+    )
+
+    plt.title("Estimated Monthly Mortgage Payment by California Region")
+    plt.xlabel("Region")
+    plt.ylabel("Monthly Mortgage Payment (USD)")
+    plt.xticks(rotation=15)
+    plt.tight_layout()
+
+    plt.savefig(
+        OUTPUT_DIR / "regional_monthly_emi.png",
+        dpi=300,
+    )
+    plt.close()
+
     print("\n=== VISUALIZATION NOTES ===")
     print(
         "1. Income vs. value: inspect whether higher median income generally "
