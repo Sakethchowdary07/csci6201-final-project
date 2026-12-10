@@ -1,157 +1,279 @@
 # California Housing Value Prediction
-## CSCI 6201 Lab 2
 
-**Project type:** Regression / supervised machine learning  
-**Dataset:** California Housing dataset provided by scikit-learn
+### CSCI 6201 – Final Project | Regression and Supervised Machine Learning
 
-## Team Members
+**Predicting California housing values through exploratory data analysis, machine learning, and regional affordability analysis.**
+
+## Team Member
+
 - Venkat Saketh Chowdary Maddineni
 
 ## Project Overview
-This project investigates how housing characteristics, median income, and geographic information relate to median house values across California districts. We will first explore the data and train a baseline regression model, then improve the analysis for the Final Project.
 
-**Important limitation:** This dataset is derived from the 1990 California census. It is useful for learning predictive modeling and studying relationships, but it should not be presented as a source of current housing prices.
+Housing prices are influenced by several factors, including household income, property characteristics, and geographic location. Understanding how these factors relate to housing values can help uncover meaningful patterns and support data-driven analysis.
+
+In this project, we use the California Housing Dataset from scikit-learn to explore the factors associated with median house values and evaluate how effectively different machine learning models can predict them.
+
+We started with exploratory data analysis and a Linear Regression baseline, then expanded the project into a comparison of four regression algorithms. Beyond prediction accuracy, we also investigated feature importance, prediction errors, geographic patterns, regional affordability, and estimated mortgage payments.
+
+The goal was not just to build a model, but to understand what the data tells us, where predictions perform well, and what limitations should be considered when interpreting the results.
+
+**Important limitation:** The dataset is based on the 1990 California census. Its values are historical and should not be interpreted as current housing prices or present-day affordability estimates.
 
 ## Dataset
-The dataset contains 20,640 observations and 8 input features.
 
-Features:
-- `MedInc`: median income in a block group
-- `HouseAge`: median house age
-- `AveRooms`: average number of rooms
-- `AveBedrms`: average number of bedrooms
-- `Population`: block-group population
-- `AveOccup`: average household occupancy
-- `Latitude`: geographic latitude
-- `Longitude`: geographic longitude
+We use the California Housing Dataset provided by scikit-learn.
 
-Target:
-- `MedHouseVal`: median house value, expressed in units of $100,000
+- **Observations:** 20,640
+- **Input features:** 8
+- **Target variable:** `MedHouseVal`
+- **Source:** scikit-learn
+- **Original data:** 1990 California census
 
-Dataset documentation: https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset
+### Input Features
 
-The dataset is loaded using `fetch_california_housing(as_frame=True)` from `sklearn.datasets`; the dataset is downloaded by scikit-learn when needed and is not manually uploaded to Blackboard.
+| Feature | Description |
+|---|---|
+| `MedInc` | Median income in a block group |
+| `HouseAge` | Median house age |
+| `AveRooms` | Average number of rooms |
+| `AveBedrms` | Average number of bedrooms |
+| `Population` | Block-group population |
+| `AveOccup` | Average household occupancy |
+| `Latitude` | Geographic latitude |
+| `Longitude` | Geographic longitude |
+
+The target variable, `MedHouseVal`, represents median house value in units of $100,000.
+
+**Dataset documentation:** https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset
+
+The dataset is loaded using `fetch_california_housing(as_frame=True)` from `sklearn.datasets`. It is downloaded automatically by scikit-learn when required and is not included in the GitHub repository.
 
 ## Research Questions
-1. Relationship Analysis: How strongly is median income associated with median house value in California, and what patterns can be observed through exploratory data analysis and data visualization?
-2. Linear Regression Performance: How accurately can a Linear Regression model predict median house values using the available dataset features, and which features contribute most to the predictions?
-3. Model Comparison: Does a Decision Tree Regressor improve prediction performance compared with Linear Regression when evaluated using the same training and testing datasets?
-4. Prediction Error Analysis: What types of prediction errors do the models make, and are there patterns in their errors across different house-value ranges?
 
-## Current Lab 2 Work
-The `analysis.py` script:
-1. Loads the dataset and reports its dimensions, feature names, descriptive statistics, minimum and maximum values, and missing-value counts.
-2. Creates two visualizations:
-   - `income_vs_house_value.png`: median income versus median house value.
-   - `house_value_distribution.png`: distribution of median house values.
-3. Splits the data into training and testing sets.
-4. Trains Linear Regression and a Decision Tree Regressor.
-5. Reports Mean Absolute Error (MAE), Mean Squared Error (MSE), and R-squared (R²).
-6. Saves generated charts, statistics, and model results in `outputs/`.
+Our analysis focuses on the following questions:
 
-## Visualization Interpretation
-After running the script, review both charts and replace the notes below with observations supported by your actual figures.
+1. **Relationship Analysis:** How is median household income associated with median house value, and what patterns can be identified through exploratory data analysis?
+2. **Model Performance:** How accurately can different regression algorithms predict median house values, and which model performs best?
+3. **Feature Importance:** Which housing and geographic features contribute most to the model's predictions?
+4. **Prediction Error Analysis:** How do prediction errors vary across models and predicted house-value ranges?
+5. **Regional Affordability:** How do housing affordability and estimated mortgage payments differ across broad regions of California?
 
-- **Income vs. house value:** Check whether higher median income tends to correspond to higher median house value. Describe any non-linear pattern, spread, or ceiling effect you observe.
-- **House-value distribution:** Describe the shape of the distribution and whether many observations appear near the maximum recorded value.
+## Project Methodology and Implementation
 
-## Preliminary Model Evaluation
-The script reports:
-- **MAE:** average absolute prediction error in target units.
-- **MSE:** average squared prediction error in squared target units.
-- **R²:** proportion of target variation explained by the model on the test set, relative to predicting the test-set mean.
+### 1. Exploratory Data Analysis
 
-Because the target is in units of $100,000, an MAE of 0.5 would correspond to $50,000 in the dataset's target scale. This is an illustration of the units, not a result claimed for this project.
+We began by examining the dataset's structure, feature distributions, descriptive statistics, and missing values.
 
-## Next Steps for Final Project
+The analysis included:
 
-### 1. What Is Working So Far?
+- Dataset dimensions, feature information, and descriptive statistics.
+- Missing-value checks.
+- Median income versus median house value.
+- Distribution of median house values.
+- Geographic patterns using latitude and longitude.
+- Investigation of the upper-value limit in the target variable.
 
-At the current Lab 2 checkpoint, the project focuses on analyzing the California Housing Dataset from scikit-learn and investigating factors associated with median house values.
+**Key observation:** Median household income showed a positive relationship with median house value. Areas with higher median incomes generally had higher housing values.
 
-The initial implementation is intended to establish the data-loading and regression-analysis workflow.
+### 2. Target-Value Cap Analysis
 
-- **Dataset:** California Housing Dataset, loaded using scikit-learn.
-- **Research focus:** Investigating the relationship between median income and median house value.
-- **Predictive modeling:** Using Linear Regression as a baseline model and a Decision Tree Regressor for comparison.
-- **Evaluation approach:** Using R², Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE) to evaluate predictive performance, once the models have been executed.
-- **Project organization:** Maintaining the Python analysis code and supporting project materials in the GitHub repository.
+One important characteristic of the dataset is its upper-value limit of 5.0, equivalent to $500,000 in the target's original scale.
 
-The current checkpoint establishes the foundation for evaluating regression models and identifying opportunities for improvement. Actual model performance and completed implementation steps will be documented after verifying the code execution and results.
+We investigated this limitation and identified 27 observations at the maximum recorded value, representing approximately 0.13% of the dataset.
 
-### 2. What Still Needs Work?
+This matters because the model cannot learn the actual differences between properties whose recorded values have reached the dataset's upper limit.
 
-Several areas require further implementation, testing, and analysis before the final project is complete.
+### 3. Regression Models
 
-- **Model evaluation:** Run the baseline models and record their R², MAE, and RMSE scores on the same test dataset.
-- **Model comparison:** Determine whether the Decision Tree Regressor performs better than Linear Regression and investigate possible reasons for any differences.
-- **Feature analysis:** Examine correlations between the available features and the target variable, particularly median income and median house value.
-- **Prediction errors:** Analyze residuals to identify patterns, systematic errors, and differences in prediction accuracy across house-value ranges.
-- **Geographic analysis:** Investigate whether latitude and longitude reveal geographic patterns in housing values or prediction errors.
-- **Target-value limitation:** Examine the upper-value cap in the target variable and consider how it may affect model evaluation and predictions.
-- **Reproducibility:** Ensure that the data-processing steps, train-test split, evaluation metrics, and reported results are consistent and reproducible.
+We implemented and evaluated four regression algorithms using a consistent training and testing approach:
 
-### 3. What Will We Improve?
+| Model | Configuration |
+|---|---|
+| Linear Regression | Baseline regression model |
+| Decision Tree Regressor | Maximum depth: 8 |
+| Random Forest Regressor | 100 estimators, maximum depth: 15 |
+| Gradient Boosting Regressor | Gradient boosting model |
 
-The following improvements are planned for the next stages of the project.
+The comparison helped us understand how a simple linear approach performs against tree-based and ensemble learning methods.
 
-1. **Compare additional regression models:** Extend the comparison to include Random Forest Regression and evaluate whether an ensemble model improves predictive performance over Linear Regression and Decision Tree Regression.
+### 4. Model Evaluation
 
-2. **Tune model hyperparameters:** Use cross-validation and appropriate hyperparameter search methods to identify better model configurations while reducing the risk of overfitting.
+We used three standard regression metrics:
 
-3. **Analyze feature importance:** Investigate which features contribute most to the predictions and assess the relationship between median income and median house value.
+- **Mean Absolute Error (MAE):** Measures the average absolute difference between actual and predicted values.
+- **Mean Squared Error (MSE):** Penalizes larger prediction errors more heavily by squaring the differences.
+- **R-squared (R²):** Measures how much of the variation in the target variable is explained by the model.
 
-4. **Examine residuals and prediction errors:** Use residual plots and error summaries to identify systematic prediction errors, outliers, and differences in performance across target-value ranges.
+Since the target is expressed in units of $100,000, an MAE of 0.3332 corresponds to approximately $33,320 on the dataset's historical target scale.
 
-5. **Investigate geographic patterns:** Explore how location-related features, including latitude and longitude, relate to housing values and model errors. Consider geographic visualizations where appropriate.
+### 5. Feature Importance Analysis
 
-6. **Investigate the target-value cap:** Determine how the dataset's upper-value limit affects the distribution of the target variable, model predictions, and evaluation metrics.
+We examined Random Forest feature importance to understand which input variables contributed most to its predictions.
 
-7. **Evaluate preprocessing and feature engineering:** Test whether feature scaling, transformations, or derived features improve performance. Compare these approaches using consistent evaluation procedures and avoid introducing data leakage.
+The most influential features were:
 
-8. **Document and communicate results:** Summarize model performance in comparison tables and visualizations, explain the trade-offs between models, and identify the most suitable approach based on the evaluation results.
+- Median Income (`MedInc`): 53.64%
+- Average Occupancy (`AveOccup`): 13.87%
+- Latitude: 8.79%
+- Longitude: 8.72%
 
-### 4. What Feedback Would Help?
+Median income was the strongest contributor to the model's predictions.
 
-We would appreciate instructor feedback on the following questions:
+These importance scores describe the model's use of features; they do not establish causal relationships.
 
-- Is comparing Linear Regression, Decision Tree Regression, and Random Forest Regression an appropriate scope for the final project?
-- Are R², MAE, and RMSE sufficient evaluation metrics for comparing the regression models, or would you recommend additional metrics?
-- Would geographic error analysis and investigation of the target variable's upper-value cap provide meaningful depth to the project?
-- Is using cross-validation for hyperparameter tuning, followed by evaluation on a held-out test set, an appropriate methodology for this dataset?
+### 6. Prediction Error and Residual Analysis
 
-Our goal is to develop a reproducible regression-analysis workflow, compare model performance fairly, understand prediction errors, and explain the limitations of housing-value prediction using the available features.
+We used actual-versus-predicted plots and residual visualizations to examine model behavior beyond the evaluation scores.
 
-## How to Run
-Install dependencies:
+This helped us assess how closely predictions followed actual values, whether errors were distributed around zero, and how prediction patterns differed between models.
+
+### 7. Geographic and Regional Affordability Analysis
+
+We extended the analysis using geographic information from latitude and longitude to group observations into broad Southern, Central, and Northern California regions.
+
+The regional comparisons were based on latitude-based groupings rather than official administrative boundaries.
+
+We calculated regional median house values, median incomes, and price-to-income ratios to explore differences in historical housing affordability.
+
+We also estimated mortgage payments using the following assumptions:
+
+- 20% down payment.
+- 6.5% annual interest rate.
+- 30-year fixed mortgage.
+
+The resulting estimates were compared with regional median monthly income to understand the potential mortgage-payment burden.
+
+These calculations are illustrative and exclude property taxes, insurance, HOA fees, closing costs, and other expenses. They are not current mortgage quotes or present-day affordability estimates.
+
+## Results and Model Comparison
+
+The following table summarizes the test-set performance of all four models.
+
+| Model | MAE | MSE | R² |
+|---|---:|---:|---:|
+| Linear Regression | 0.5332 | 0.5559 | 0.5758 |
+| Decision Tree | 0.4482 | 0.4220 | 0.6779 |
+| Random Forest | **0.3332** | **0.2616** | **0.8004** |
+| Gradient Boosting | 0.3716 | 0.2940 | 0.7756 |
+
+**Key finding:** Random Forest achieved the best overall performance, with the lowest MAE and MSE and the highest R² of 0.8004.
+
+It explained approximately 80% of the variation in median house values on the test set, outperforming the other three models.
+
+### Regional Affordability Results
+
+| Region | Median House Value | Price-to-Income Ratio |
+|---|---:|---:|
+| Southern California | $190,700 | 5.23 |
+| Central California | $161,900 | 4.73 |
+| Northern California | $156,900 | 4.66 |
+
+Southern California had the highest price-to-income ratio among the three groupings.
+
+### Estimated Monthly Mortgage Payments
+
+| Region | Estimated Monthly EMI | EMI-to-Income Ratio |
+|---|---:|---:|
+| Southern California | $964.28 | 31.74% |
+| Central California | $818.65 | 28.73% |
+| Northern California | $793.37 | 28.28% |
+
+Under the stated mortgage assumptions, Southern California had the highest estimated monthly payment and mortgage-payment-to-income ratio.
+
+## Key Takeaways
+
+- Median household income showed a positive relationship with median house value.
+- Random Forest outperformed Linear Regression, Decision Tree, and Gradient Boosting.
+- Median income was the most influential feature in the Random Forest model.
+- Residual and actual-versus-predicted visualizations provided additional insight into prediction behavior.
+- Geographic analysis revealed differences in historical housing values across broad California regions.
+- The target-value cap is an important limitation when interpreting predictions at the upper end of the housing-value range.
+- Regional affordability and mortgage calculations extended the project beyond model evaluation into practical data analysis.
+
+## Limitations and Future Improvements
+
+Although the models produced useful results, several limitations should be considered:
+
+- The dataset is based on 1990 census information and does not reflect today's housing market.
+- The target variable has an upper-value cap, which limits the model's ability to distinguish higher-valued properties.
+- Regional groupings are approximate and based on latitude rather than official geographic boundaries.
+- Feature importance indicates predictive contribution, not causation.
+- Mortgage estimates rely on simplified assumptions and exclude several real-world ownership costs.
+
+Future improvements could include testing additional feature-engineering techniques, applying cross-validation and systematic hyperparameter tuning, evaluating models on more recent housing data, and investigating more detailed geographic groupings.
+
+## Testing and Reproducibility
+
+We added automated tests to verify important parts of the project and help ensure that the analysis behaves as expected.
+
+**Test results: 7 tests passed.**
+
+The project maintains its Python analysis code, generated outputs, and supporting documentation in GitHub.
+
+## Project Structure
+
+```text
+California-Housing-Value-Prediction/
+│
+├── analysis.py
+├── requirements.txt
+├── README.md
+├── outputs/
+│   ├── Visualizations
+│   ├── Model Results
+│   └── Analysis Outputs
+│
+└── tests/
+    └── Automated Tests
+```
+
+The `outputs/` directory contains the generated visualizations, descriptive statistics, and model evaluation results. The `tests/` directory contains automated project tests.
+
+## How to Run the Project
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sakethchowdary07/csci6201-final-project.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd csci6201-final-project
+```
+
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Run the analysis from this project folder:
+### 4. Run the analysis
 
 ```bash
 python analysis.py
 ```
 
-The first run needs an internet connection so scikit-learn can download the dataset. The script creates an `outputs/` folder with the charts, descriptive statistics, missing-value report, and model comparison.
+The first run requires an internet connection so scikit-learn can download the California Housing Dataset.
 
-## Team Contributions
-- Venkat Saketh Chowdary Maddineni
+The script generates the analysis outputs and saves the results in the `outputs/` directory.
 
-Selected the California Housing Dataset from scikit-learn for the project.
+### 5. Run automated tests
 
-Defined research questions focused on the relationship between median income and median house value and the predictive performance of regression models.
+```bash
+python -m pytest
+```
 
-Created and organized the GitHub repository for the project.
+## Repository
 
-Set up the project folder and Python development environment.
+**GitHub:** https://github.com/Sakethchowdary07/csci6201-final-project
 
-Prepared the initial project structure for data loading and analysis.
+---
 
-Documented the dataset source, loading method, and project objectives.
+## Acknowledgment
 
-Identified Linear Regression and Decision Tree Regression as the initial models for comparison.
+This project was completed as part of CSCI 6201. It gave us the opportunity to apply concepts from data analysis, regression, machine learning, model evaluation, and data visualization to a real-world dataset.
 
-Identified R², Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE) as evaluation metrics for the planned model comparison.
+More importantly, it helped us understand that building a predictive model is only one part of the process. Interpreting results, investigating errors, understanding data limitations, and communicating findings are equally important when working with machine learning.
