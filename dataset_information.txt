@@ -18,4 +18,3 @@ housing = fetch_california_housing(as_frame=True)
 X = housing.data
 y = housing.target
 
-The dataset is downloaded by scikit-learn when required. The dataset itself is not included in the Blackboard submission.
